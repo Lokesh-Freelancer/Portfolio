@@ -1,0 +1,29 @@
+"use client";
+import { useState, useEffect } from "react";
+import styles from "./Navbar.module.css";
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ""}`}>
+      <div className={styles.container}>
+        <div className={styles.logo}>LP<span>.</span></div>
+        <div className={styles.links}>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact" className={styles.cta}>Hire Me</a>
+        </div>
+      </div>
+    </nav>
+  );
+}

@@ -1,0 +1,85 @@
+.skills {
+  padding: var(--section-padding);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sectionSubtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: -2rem;
+  margin-bottom: 4rem;
+  font-size: 1.1rem;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.categoryBox {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  transition: var(--transition-smooth);
+}
+
+.categoryBox:hover {
+  border-color: var(--accent-color);
+  background: rgba(59, 130, 246, 0.05);
+  transform: translateY(-5px);
+}
+
+.categoryBox h3 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.categoryBox h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--accent-color);
+  border-radius: 2px;
+}
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skillsList span {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--surface-border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.categoryBox:hover .skillsList span {
+  border-color: rgba(59, 130, 246, 0.3);
+  color: var(--text-primary);
+}
+
+.skillsList span:hover {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+  }
+}
