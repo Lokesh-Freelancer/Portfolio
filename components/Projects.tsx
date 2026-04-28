@@ -32,6 +32,7 @@ const PROJECTS = [
     description: "Real-time AI customer support agent with custom knowledge base integration and sentiment analysis.",
     tech: ["React", "WebSockets", "OpenAI", "Node.js"],
     image: "/projects/ai-chat.png",
+    link: "https://promptly-devgpt.vercel.app/",
     size: "medium"
   },
   {
@@ -82,7 +83,7 @@ export default function Projects() {
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <div className={styles.projectActions}>
-                  <a href="#" className={styles.primaryLink}>Live Demo</a>
+                  <a href={project.link || "#"} target="_blank" rel="noopener noreferrer" className={styles.primaryLink}>Live Demo</a>
                   <a href="#" className={styles.secondaryLink}>Details</a>
                 </div>
               </div>
